@@ -1,0 +1,111 @@
+---
+title: Introduction to Владимир Мерк
+description: Discover what Владимир Мерк is and how it serves as your default space for organizing and managing project documentation with ease.
+---
+
+## Overview
+
+Владимир Мерк provides a centralized hub for your project documentation. You create, organize, and publish docs effortlessly using MDX-powered pages. This space supports rich components, custom branding, and seamless navigation, making it ideal for teams managing technical content.
+
+Customize your docs with the brand color `#3B82F6` for a cohesive look. Start by adding pages, embedding code examples, and using interactive elements like tabs and steps.
+
+## Key Benefits
+
+Владимир Мерк streamlines documentation workflows with powerful features.
+
+<Columns cols={3}>
+  <Card title="Centralized Management" icon="database" href="#quick-start">
+    Organize all project docs in one place. Access versions, search content, and collaborate in real-time.
+  </Card>
+  <Card title="Rich Components" icon="components" href="#navigation-guide">
+    Use `<Callout>`, `<Steps>`, and more for engaging pages. No coding required beyond MDX.
+  </Card>
+  <Card title="Custom Branding" icon="palette" href="#brand-guidelines">
+    Apply your colors like `#3B82F6` and icons. Match your project's visual identity perfectly.
+  </Card>
+</Columns>
+
+These benefits help you maintain up-to-date, user-friendly documentation.
+
+## Quick Start
+
+Get your first doc page live in minutes.
+
+<Steps>
+  <Step title="Create a Page" icon="plus">
+    Navigate to the dashboard and click "New Page". Choose `introduction.mdx` as your template.
+  </Step>
+  <Step title="Add Content" icon="edit-3">
+    Edit the YAML frontmatter with your `title` and `description`. Start writing under the first `##` heading.
+  </Step>
+  <Step title="Preview and Publish" icon="eye">
+    Use the live preview to check rendering. Hit "Publish" to make it available at `/introduction`.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Always escape special characters like `{API_KEY}` or `<100ms` with backticks in prose to avoid parsing issues.
+</Callout>
+
+## Navigation Guide
+
+Explore content using these methods.
+
+<Tabs>
+  <Tab title="Sidebar" icon="menu">
+    Use the left sidebar for hierarchical navigation. Pages nest under parent folders automatically.
+  </Tab>
+  <Tab title="Search" icon="search">
+    Type queries in the top search bar. It indexes all pages, headings, and code blocks instantly.
+  </Tab>
+  <Tab title="Quick Links" icon="zap">
+    Access recent pages or favorites from the header dropdown.
+  </Tab>
+</Tabs>
+
+For custom setups, configure navigation like this:
+
+<CodeGroup tabs="YAML,JSON">
+```yaml
+docs:
+  - title: "Introduction"
+    href: "/introduction"
+  - title: "Quickstart"
+    href: "/quickstart"
+```
+```json
+{
+  "docs": [
+    {"title": "Introduction", "href": "/introduction"},
+    {"title": "Quickstart", "href": "/quickstart"}
+  ]
+}
+```
+</CodeGroup>
+
+## Brand Guidelines
+
+Maintain consistency with these rules.
+
+- **Primary Color:** `#3B82F6` – Use for buttons, links, and accents.
+- **Typography:** Headings in bold sans-serif; body text readable at 16px+.
+- **Icons:** Lucide library, e.g., `palette` for branding sections.
+
+<Callout kind="info">
+  Integrate the brand color in CSS: `--brand-color: #3B82F6;`. Test across themes.
+</Callout>
+
+<Expandable title="Advanced Customization" default-open="false">
+  Override defaults in your theme config:
+
+````tsx
+const theme = {
+  colors: {
+    primary: '#3B82F6'
+  }
+};
+````
+
+</Expandable>
+
+Next, check the [quickstart](/quickstart) for deeper setup.

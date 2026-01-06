@@ -1,0 +1,125 @@
+---
+title: Core Features
+description: Explore the essential capabilities of Владимир Мерк for efficient documentation organization and project management.
+---
+
+## Overview
+
+Владимир Мерк provides powerful tools to create, organize, and share your project documentation. You streamline workflows with intuitive page creation, flexible hierarchy management, advanced search features, and versatile export options. These core capabilities help you maintain a centralized knowledge base that scales with your projects.
+
+## Key Features
+
+Discover the foundational tools that make Владимир Мерк your go-to documentation platform.
+
+<Columns cols={2}>
+  <Card title="Page Creation & Editing" icon="edit-3" href="#page-creation">
+    Build rich content with MDX support, live previews, and collaborative editing.
+  </Card>
+  <Card title="Hierarchy Management" icon="layers" href="#hierarchy">
+    Organize pages into nested structures with drag-and-drop reordering.
+  </Card>
+  <Card title="Search & Filtering" icon="search" href="#search">
+    Quickly find content using full-text search, tags, and advanced filters.
+  </Card>
+  <Card title="Export & Sharing" icon="share-2" href="#export">
+    Generate PDFs, HTML exports, or share via public links and embeds.
+  </Card>
+</Columns>
+
+## Page Creation and Editing Tools
+
+Create new pages instantly from the dashboard or sidebar. You access a full-featured editor supporting Markdown, MDX components, and custom YAML frontmatter.
+
+<Steps>
+  <Step title="Create a New Page" icon="plus">
+    Click the `+ New Page` button in the navigation.
+
+    Select a template or start blank.
+  </Step>
+  <Step title="Edit with Live Preview" icon="eye">
+    Toggle between source and preview modes.
+
+````mdx
+<Callout kind="tip">
+  Enable live preview for real-time rendering.
+</Callout>
+````
+  </Step>
+  <Step title="Add Components" icon="layers">
+    Insert pre-built components like `<Card>` or `<Steps>` via the toolbar.
+
+    Example frontmatter:
+````yaml
+---
+title: My Page
+description: A sample document.
+---
+````
+  </Step>
+</Steps>
+
+<Callout kind="info">
+  Владимир Мерк auto-saves your work every 30 seconds. Use version history to revert changes.
+</Callout>
+
+## Hierarchy and Structure Management
+
+Maintain a clear information architecture with nested pages and custom navigation.
+
+<Expandable title="Advanced Nesting Options" default-open="false">
+  Drag pages to reorder or nest them under parent pages. Use sidebar pinning for quick access.
+
+  ```mermaid
+  graph TD
+      A[Docs Home] --> B[Guides]
+      A --> C[API Reference]
+      B --> D[Quickstart]
+      B --> E[Authentication]
+  ```
+</Expandable>
+
+## Search and Filtering Options
+
+Locate any page or snippet effortlessly.
+
+<Tabs>
+  <Tab title="Basic Search" icon="search">
+    Enter keywords in the global search bar to match titles, content, and tags.
+  </Tab>
+  <Tab title="Advanced Filters" icon="filter">
+    Filter by tags, date, or author.
+
+    | Filter Type | Example Query     |
+    |-------------|-------------------|
+    | Tags       | `tag:guide`      |
+    | Date Range | `created:>2024`  |
+    | Author     | `author:team`    |
+  </Tab>
+</Tabs>
+
+## Export and Sharing Functionalities
+
+Share your docs securely or export for offline use.
+
+<CodeGroup tabs="PDF,HTML,Markdown">
+````markdown
+# Export via CLI
+npx vladimir-merk export --format=pdf docs/
+````
+
+````markdown
+# HTML Bundle
+npx vladimir-merk export --format=html --out=dist/
+````
+
+````markdown
+# Raw Markdown
+npx vladimir-merk export --format=md --all
+````
+</CodeGroup>
+
+<Callout kind="tip">
+  Public sharing generates a unique URL like `https://docs.example.com/share/{id}`. Set permissions for view-only or edit access.
+</Callout>
+
+These features empower you to build professional documentation efficiently. Explore the [Quickstart](/quickstart) for hands-on setup.

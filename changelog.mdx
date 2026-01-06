@@ -1,0 +1,167 @@
+---
+title: Changelog
+description: Track the latest updates and improvements to Владимир Мерк, including recent releases and feature enhancements.
+---
+
+## Recent Releases
+
+Stay current with Владимир Мерк by reviewing the latest changes. You receive automatic notifications for major updates. Check the tags on each release to prioritize your review: `feature` for new capabilities, `bugfix` for stability improvements, `improvement` for performance enhancements, and `breaking` for required migrations.
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added support for custom brand colors in themes, like `#3B82F6` for your branding
+- Introduced expandable FAQ sections with `ExpandableGroup` for better content organization
+- Enabled Mermaid diagram rendering directly in MDX pages using code blocks
+
+## Improvements
+
+- Optimized rendering speed for pages with multiple JSX components by `>30%`
+- Enhanced accessibility with better alt text requirements for `<Image>` components
+
+## Bug Fixes
+
+- Fixed parsing errors when using nested code blocks inside `Tabs`
+- Resolved issue with special character escaping in prose text like `{API_KEY}`
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Integrated `Update` components for streamlined changelog management
+- Added `ParamField` and `ResponseField` for comprehensive API documentation
+
+## Bug Fixes
+
+- Corrected heading hierarchy enforcement, preventing H1 usage in page bodies
+- Patched self-closing tag issues in container components like `Steps` and `Columns`
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## Initial Release
+
+- Core MDX documentation engine with 15+ JSX components including `Cards`, `Tabs`, and `CodeGroup`
+- Full support for YAML frontmatter, proper escaping of `<`, `>`, `{`, `}` characters
+- Built-in parsing rules for zero-error MDX output
+
+## Breaking Changes
+
+- Removed legacy single-quote attribute support; now requires double quotes only
+
+</Update>
+
+## Upcoming Features
+
+Preview what's coming next to enhance your documentation workflow.
+
+<Columns cols={3}>
+
+<Card title="Advanced Search" icon="search" href="#">
+
+Full-text search across all docs with syntax highlighting.
+
+</Card>
+
+<Card title="Versioned Docs" icon="git-branch" href="#">
+
+Publish multiple doc versions with seamless switching.
+
+</Card>
+
+<Card title="AI Assistant" icon="bot" href="#">
+
+Auto-generate MDX pages and suggest component usage.
+
+</Card>
+
+</Columns>
+
+## Migration Guide
+
+<Callout kind="info">
+
+Review your pages for breaking changes before updating. Test in a staging environment.
+
+</Callout>
+
+Follow these steps to migrate smoothly.
+
+<Steps>
+
+<Step title="Backup Your Docs" icon="database">
+
+Export all `.mdx` files to prevent data loss.
+
+```bash
+# Use git for version control
+git add . && git commit -m "Pre-migration backup"
+```
+
+</Step>
+
+<Step title="Update Package" icon="package">
+
+Install the latest version.
+
+<CodeGroup tabs="npm,yarn">
+
+````bash
+npm install vladimir-merk@latest
+````
+
+````bash
+yarn add vladimir-merk@latest
+````
+
+</CodeGroup>
+
+</Step>
+
+<Step title="Fix Breaking Changes" icon="settings">
+
+Update attributes to use double quotes.
+
+<Tabs>
+
+<Tab title="Before (v1.0)" icon="x">
+
+```jsx
+<Card title='Old Title' />  // Single quotes ❌
+```
+
+</Tab>
+
+<Tab title="After (v1.2)" icon="check">
+
+```jsx
+<Card title="New Title" />  // Double quotes ✅
+```
+
+</Tab>
+
+</Tabs>
+
+</Step>
+
+<Step title="Test Parsing" icon="play">
+
+Run your build process and verify no acorn parsing errors.
+
+```bash
+npm run build
+```
+
+</Step>
+
+</Steps>
+
+<Callout kind="tip">
+
+For complex migrations, use the `show-lines="true"` prop on `CodeGroup` to debug line-specific issues.
+
+</Callout>
